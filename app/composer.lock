@@ -711,16 +711,16 @@
         },
         {
             "name": "mongodb/mongodb",
-            "version": "2.5.1",
+            "version": "2.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mongodb/mongo-php-library.git",
-                "reference": "f5fdaaf13c0f8f9b3e59ba52a47d430533858843"
+                "reference": "a5d06521aedbb8d5744ed17c83cbdcb1b195607b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mongodb/mongo-php-library/zipball/f5fdaaf13c0f8f9b3e59ba52a47d430533858843",
-                "reference": "f5fdaaf13c0f8f9b3e59ba52a47d430533858843",
+                "url": "https://api.github.com/repos/mongodb/mongo-php-library/zipball/a5d06521aedbb8d5744ed17c83cbdcb1b195607b",
+                "reference": "a5d06521aedbb8d5744ed17c83cbdcb1b195607b",
                 "shasum": ""
             },
             "require": {
@@ -784,10 +784,10 @@
             ],
             "support": {
                 "issues": "https://github.com/mongodb/mongo-php-library/issues",
-                "source": "https://github.com/mongodb/mongo-php-library/tree/2.5.1"
+                "source": "https://github.com/mongodb/mongo-php-library/tree/2.5.2"
             },
-            "time": "2026-11-05T23:29:27+00:00",
-            "published-time": "2026-11-06T07:31:28+00:00"
+            "time": "2026-12-01T09:03:06+00:00",
+            "published-time": "2026-12-01T10:20:32+00:00"
         },
         {
             "name": "monolog/monolog",
