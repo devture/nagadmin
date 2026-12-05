@@ -2,7 +2,6 @@ import eslint from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import eslintReact from '@eslint-react/eslint-plugin';
-import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default defineConfig(
@@ -15,11 +14,8 @@ export default defineConfig(
 	// React and TypeScript configuration
 	{
 		files: ['**/*.{ts,tsx,js,jsx}'],
+		// Includes the Rules of Hooks and exhaustive-deps checks.
 		extends: [eslintReact.configs['recommended-typescript']],
-
-		plugins: {
-			'react-hooks': reactHooks,
-		},
 
 		languageOptions: {
 			parser: tseslint.parser,
@@ -36,10 +32,6 @@ export default defineConfig(
 		},
 
 		rules: {
-			// React Hooks rules
-			'react-hooks/rules-of-hooks': 'error',
-			'react-hooks/exhaustive-deps': 'warn',
-
 			// TypeScript specific adjustments
 			'@typescript-eslint/no-explicit-any': 'warn',
 			'@typescript-eslint/explicit-module-boundary-types': 'off',
