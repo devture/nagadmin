@@ -5,6 +5,13 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
+    # Session-stored CSRF tokens for every token id, the login form's `authenticate` included.
+    # symfony/security-csrf's Flex recipe would make `authenticate` and `logout` stateless instead
+    # (checked against the Origin header); symfony.lock records that recipe with no files so Flex
+    # doesn't add it. The app always has a session, and behind a TLS-terminating reverse proxy
+    # without SYMFONY_TRUSTED_PROXIES the Origin check would reject every login.
+    csrf_protection: true
+
     #esi: true
     #fragments: true
 
