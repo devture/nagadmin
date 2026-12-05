@@ -8,14 +8,10 @@ ARG PHP_VERSION
 # Alpine's package index) rebuilds that layer, refreshing every package in it, and fails the build if the mirror
 # doesn't have the version yet.
 ARG PHP_PACKAGE_VERSION="8.5.13-r0"
-# renovate: datasource=github-releases depName=mongodb/mongo-php-driver
-ARG MONGODB_VERSION=2.5.10
 
 WORKDIR /code
 
-# PHP and extensions from Alpine's repositories. The MongoDB driver is built below
-# because Alpine's packaged version is too old for the patched mongodb/mongodb library.
-# Beyond PHP's always-on core, the application needs:
+# PHP and extensions from Alpine's repositories. Beyond PHP's always-on core, the application needs:
 #   ctype, iconv                    — required by composer.json
 #   mbstring                        — Twig and Symfony String
 #   session                         — the security firewall's form-login sessions
@@ -23,6 +19,9 @@ WORKDIR /code
 #   dom, xml, simplexml, xmlwriter  — Symfony loads bundle service definitions from XML
 #   fileinfo, intl                  — HttpFoundation MIME detection / Symfony i18n helpers
 #   phar, tokenizer                 — used by Symfony console tooling
+#   pecl-mongodb                    — the MongoDB driver. app/composer.json's config.platform.ext-mongodb
+#                                     is its version: move it with Alpine's. mongodb/mongodb needs a driver
+#                                     of at least its own minor version.
 # OPcache ships with the main php85 package (no separate extension to install).
 RUN apk add --no-cache \
     "php${PHP_VERSION}>=${PHP_PACKAGE_VERSION}" \
@@ -41,24 +40,8 @@ RUN apk add --no-cache \
     php${PHP_VERSION}-fileinfo \
     php${PHP_VERSION}-intl \
     php${PHP_VERSION}-phar \
-    php${PHP_VERSION}-tokenizer
-
-RUN apk add --no-cache libstdc++ \
-    && apk add --no-cache --virtual .mongodb-build-deps \
-        autoconf build-base linux-headers php${PHP_VERSION}-dev curl openssl-dev \
-    && curl -fsSL --retry 10 --retry-delay 15 --retry-max-time 300 \
-        "https://github.com/mongodb/mongo-php-driver/releases/download/${MONGODB_VERSION}/mongodb-${MONGODB_VERSION}.tgz" \
-        -o /tmp/mongodb.tgz \
-    && tar -xzf /tmp/mongodb.tgz -C /tmp \
-    && cd /tmp/mongodb-${MONGODB_VERSION} \
-    && phpize${PHP_VERSION} \
-    && ./configure --with-php-config=/usr/bin/php-config${PHP_VERSION} \
-    && make -j2 \
-    && make install \
-    && echo 'extension=mongodb.so' > /etc/php${PHP_VERSION}/conf.d/50_mongodb.ini \
-    && cd / \
-    && rm -rf /tmp/mongodb* \
-    && apk del .mongodb-build-deps
+    php${PHP_VERSION}-tokenizer \
+    php${PHP_VERSION}-pecl-mongodb
 
 # Provide version-independent `php` / `php-fpm` names, so the rest of the tooling
 # (bin/container-console, the compose CMD) does not hardcode the PHP version.

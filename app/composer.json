@@ -34,7 +34,7 @@
     "config": {
         "platform-check": true,
         "platform": {
-            "ext-mongodb": "2.5.0"
+            "ext-mongodb": "2.5.9"
         },
         "allow-plugins": {
             "php-http/discovery": true,

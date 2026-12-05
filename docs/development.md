@@ -125,9 +125,10 @@ Commit both `app/composer.lock` and `app/frontend/package-lock.json` after
 updates. Symfony components are grouped in Renovate; their `composer.json`
 constraints define the release line without a second Flex `extra.symfony.require`
 constraint blocking upgrades. Composer's `platform.ext-mongodb` declares the
-minimum driver version for resolution in the Composer container. It does not
-install the driver: the PHP image builds the pinned official extension, and
-`platform-check` verifies required extensions when the application loads.
+driver version for resolution in the Composer container. It does not install the
+driver: the PHP image installs Alpine's `php85-pecl-mongodb`, so move the platform
+version with Alpine's package. `platform-check` verifies required extensions when
+the application loads.
 
 React/React DOM, Bootstrap, jQuery, Select2 and Font Awesome are npm dependencies.
 `just js-build` copies their browser assets to the ignored

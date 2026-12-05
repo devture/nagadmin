@@ -20,7 +20,7 @@
       "customType": "regex",
       "managerFilePatterns": ["/^etc/docker/php/Dockerfile$/"],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>github-releases) depName=(?<depName>[^\\s]+)\\s+ARG (?:MONGODB|COMPOSER)_VERSION=(?<currentValue>[^\\s]+)"
+        "# renovate: datasource=(?<datasource>github-releases) depName=(?<depName>[^\\s]+)\\s+ARG COMPOSER_VERSION=(?<currentValue>[^\\s]+)"
       ]
     },
     {
