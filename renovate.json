@@ -14,7 +14,7 @@
       "matchStrings": ["ARG PHP_PACKAGE_VERSION=\"(?<currentValue>[^\"]+)\""],
       "depNameTemplate": "php85",
       "datasourceTemplate": "apk",
-      "registryUrlTemplate": "https://dl-cdn.alpinelinux.org/alpine?branch=v3.24&components=community&arch=x86_64"
+      "registryUrlTemplate": "https://dl-cdn.alpinelinux.org/alpine?branch=v3.25&components=community&arch=x86_64"
     },
     {
       "customType": "regex",
