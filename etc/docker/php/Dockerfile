@@ -1,6 +1,6 @@
 ARG PHP_VERSION=85
 
-FROM docker.io/alpine:3.24.4 AS base
+FROM docker.io/alpine:3.25.0 AS base
 
 ARG PHP_VERSION
 # The minimum version of Alpine's PHP packages. Alpine ships PHP releases into its stable branch without a new
