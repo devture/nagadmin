@@ -1,7 +1,7 @@
 import eslint from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
-import react from 'eslint-plugin-react';
+import eslintReact from '@eslint-react/eslint-plugin';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
@@ -15,9 +15,9 @@ export default defineConfig(
 	// React and TypeScript configuration
 	{
 		files: ['**/*.{ts,tsx,js,jsx}'],
+		extends: [eslintReact.configs['recommended-typescript']],
 
 		plugins: {
-			react,
 			'react-hooks': reactHooks,
 		},
 
@@ -35,16 +35,7 @@ export default defineConfig(
 			},
 		},
 
-		settings: {
-			react: {
-				version: 'detect',
-			},
-		},
-
 		rules: {
-			// React recommended rules
-			...react.configs.recommended.rules,
-
 			// React Hooks rules
 			'react-hooks/rules-of-hooks': 'error',
 			'react-hooks/exhaustive-deps': 'warn',
