@@ -9,12 +9,11 @@ services:
   # Delivery model (configured via the repository-root .env):
   #   * SMARTHOST set   -> relay through that authenticated SMTP provider
   #                        (recommended). Because the spool is persisted on disk,
-  #                        a transient provider outage is tolerated: queued mail is
-  #                        retried until it gets through, so Nagios notifications
-  #                        are never silently dropped.
+  #                        the relay retries deferred delivery after a transient
+  #                        provider outage.
   #   * SMARTHOST empty -> deliver directly to the recipients' MX servers.
   mailer:
-    image: ghcr.io/devture/exim-relay:4.100.3-r0-0
+    image: ghcr.io/devture/exim-relay:4.100.3-r0-1
     restart: unless-stopped
     # Same uid:gid as the other containers (the `exim` user inside the image),
     # so it can own its persistent spool directory below.
@@ -25,7 +24,8 @@ services:
       # Upstream smarthost as `host::port` (e.g. smtp.example.com::587) plus the
       # authentication credentials. SMARTHOST_PROTOCOL is `smtp` for STARTTLS (587)
       # or `smtps` for implicit TLS (465).
-      # Leave SMARTHOST empty for direct-to-MX.
+      # With SMTP_PASSWORD set, delivery is deferred if TLS cannot be established.
+      # Leave SMARTHOST and the SMTP credentials empty for direct-to-MX.
       SMARTHOST: ${SMARTHOST}
       SMARTHOST_PROTOCOL: ${SMARTHOST_PROTOCOL:-smtp}
       SMTP_USERNAME: ${SMTP_USERNAME}
