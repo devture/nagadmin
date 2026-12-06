@@ -23,10 +23,11 @@ services:
       HOSTNAME: ${HOSTNAME}
       DISABLE_SENDER_VERIFICATION: 1
       # Upstream smarthost as `host::port` (e.g. smtp.example.com::587) plus the
-      # authentication credentials. The relay uses opportunistic STARTTLS, so use a
-      # STARTTLS port like 587.
+      # authentication credentials. SMARTHOST_PROTOCOL is `smtp` for STARTTLS (587)
+      # or `smtps` for implicit TLS (465).
       # Leave SMARTHOST empty for direct-to-MX.
       SMARTHOST: ${SMARTHOST}
+      SMARTHOST_PROTOCOL: ${SMARTHOST_PROTOCOL:-smtp}
       SMTP_USERNAME: ${SMTP_USERNAME}
       SMTP_PASSWORD: ${SMTP_PASSWORD}
     volumes:

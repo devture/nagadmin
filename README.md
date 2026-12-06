@@ -188,8 +188,9 @@ application at it by setting `MAILER_DSN=smtp://mailer:8025` in the production `
 Configure outgoing delivery via the repository-root `.env`:
 
 - **`SMARTHOST`** — upstream SMTP relay as `host::port` (e.g. `smtp.example.com::587`). Leave empty to deliver
-  directly to recipients' MX servers. The relay uses opportunistic STARTTLS, so use a STARTTLS port such as 587
-  (implicit TLS on port 465 is not supported by this image).
+  directly to recipients' MX servers.
+- **`SMARTHOST_PROTOCOL`** — `smtp` (the default) for STARTTLS, usually on port 587, or `smtps` for implicit TLS,
+  usually on port 465 (e.g. `SMARTHOST=smtp.example.com::465`).
 - **`SMTP_USERNAME`** / **`SMTP_PASSWORD`** — credentials for the smarthost.
 
 The relay keeps a persistent on-disk spool (`var/container-data/exim-spool`), so a transient SMTP outage does not
