@@ -187,10 +187,15 @@ application at it by setting `MAILER_DSN=smtp://mailer:8025` in the production `
 
 Configure outgoing delivery via the repository-root `.env`:
 
-- **`SMARTHOST`** — upstream SMTP relay as `host::port` (e.g. `smtp.example.com::587`). Leave empty to deliver
-  directly to recipients' MX servers. The relay uses opportunistic STARTTLS, so use a STARTTLS port such as 587
-  (implicit TLS on port 465 is not supported by this image).
+- **`SMARTHOST`** — upstream SMTP relay as `host::port`. Use the provider's DNS hostname as listed in its
+  certificate. Leave empty for direct delivery to recipients' MX servers using opportunistic STARTTLS.
+- **`SMARTHOST_PROTOCOL`** — use `smtp` (the default) with `SMARTHOST=smtp.example.com::587` for required
+  STARTTLS, or `smtps` with `SMARTHOST=smtp.example.com::465` for implicit TLS.
 - **`SMTP_USERNAME`** / **`SMTP_PASSWORD`** — credentials for the smarthost.
+
+Both smarthost modes require TLS and verify the provider's certificate chain against the image's system CA
+store and the certificate's hostname against the relay hostname before authenticating or sending mail.
+If the connection cannot be verified, Exim defers delivery and retries from the spool.
 
 The relay keeps a persistent on-disk spool (`var/container-data/exim-spool`), so a transient SMTP outage does not
 lose notifications: queued mail is retried until it is delivered.
