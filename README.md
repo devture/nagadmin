@@ -187,14 +187,18 @@ application at it by setting `MAILER_DSN=smtp://mailer:8025` in the production `
 
 Configure outgoing delivery via the repository-root `.env`:
 
-- **`SMARTHOST`** — upstream SMTP relay as `host::port` (e.g. `smtp.example.com::587`). Leave empty to deliver
-  directly to recipients' MX servers.
+- **`SMARTHOST`** — upstream SMTP relay as `host::port` (e.g. `smtp.example.com::587`). For direct delivery to
+  recipients' MX servers, leave this and both SMTP credential settings empty.
 - **`SMARTHOST_PROTOCOL`** — `smtp` (the default) for STARTTLS, usually on port 587, or `smtps` for implicit TLS,
   usually on port 465 (e.g. `SMARTHOST=smtp.example.com::465`).
 - **`SMTP_USERNAME`** / **`SMTP_PASSWORD`** — credentials for the smarthost.
 
-The relay keeps a persistent on-disk spool (`var/container-data/exim-spool`), so a transient SMTP outage does not
-lose notifications: queued mail is retried until it is delivered.
+Since relay image `4.100.3-r0-1`, a nonempty `SMTP_PASSWORD` requires TLS. Delivery is deferred when the
+smarthost lacks STARTTLS or TLS negotiation fails. Before upgrading a deployment that uses a plaintext-only
+authenticated relay, switch to a provider endpoint with STARTTLS or set `SMARTHOST_PROTOCOL=smtps` and use
+the provider's implicit TLS endpoint.
+
+The relay keeps deferred mail in the persistent on-disk spool (`var/container-data/exim-spool`) for retries.
 
 ### Deploying updates
 
