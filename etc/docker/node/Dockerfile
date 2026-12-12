@@ -1,4 +1,4 @@
-FROM docker.io/node:26.14.0-alpine3.25
+FROM docker.io/node:26.15.0-alpine3.25
 
 WORKDIR /app
 
