@@ -65,7 +65,6 @@ class InternalConfigurationExporter implements ConfigurationExporterInterface {
 		$definition->addDirective('name', 'nagadmin-service');
 		$definition->addDirective('active_checks_enabled', 1);
 		$definition->addDirective('passive_checks_enabled', 1);
-		$definition->addDirective('parallelize_check', 1);
 		$definition->addDirective('obsess_over_service', 0);
 		$definition->addDirective('notifications_enabled', 1);
 		$definition->addDirective('event_handler_enabled', 1);
