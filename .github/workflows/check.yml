@@ -55,19 +55,16 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: app/frontend
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 26.15.0
-          cache: npm
-          cache-dependency-path: app/frontend/package-lock.json
-      - run: npm ci --no-fund
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run build
-      - name: Verify container build
-        run: docker build -f ../../etc/docker/node/Dockerfile .
+      # bin/node builds and runs etc/docker/node/Dockerfile's image, as the justfile's js-* recipes do.
+      - name: Build the Node image and install locked dependencies
+        run: ./bin/node node --version
+      - name: Lint
+        run: ./bin/node /bin/sh -c 'cd /app/src && npm run lint'
+      - name: Check types
+        run: ./bin/node /bin/sh -c 'cd /app/src && node "$FRONTEND_NODE_MODULES/typescript-native/bin/tsc" --noEmit'
+      - name: Build assets
+        run: |
+          ./bin/node /bin/sh -c 'cd /app/src && npm run build'
+          test -s app/public/assets/frontend/vendor/react.js
