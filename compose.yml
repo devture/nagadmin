@@ -38,11 +38,8 @@ services:
     - ./:/code:rw,cached
 
   nagios:
-    # This is Nagios v4.5.13 (Alpine 3.23).
-    # See https://github.com/manios/docker-nagios/blob/master/CHANGELOG.md
-    # Our nagios.cfg/cgi.cfg + generated config validate cleanly on this version
-    # (verified via `nagios -v`). Note: build-8 was intentionally avoided — it is
-    # the one build in this series missing `bind-tools`, which breaks check_dns.
+    # For the Nagios and Alpine versions in each build, see:
+    # https://github.com/manios/docker-nagios/blob/master/CHANGELOG.md
     image: docker.io/manios/nagios:build-39
     restart: unless-stopped
     label_file: ./var/nagios-labels
