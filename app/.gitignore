@@ -11,3 +11,7 @@
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
 ###< friendsofphp/php-cs-fixer ###
+
+# Editor and static analysis metadata, which Symfony regenerates in development (debug mode) only
+/config/reference.php
+/config/schema.json
