@@ -19,9 +19,10 @@ WORKDIR /code
 #   dom, xml, simplexml, xmlwriter  — Symfony loads bundle service definitions from XML
 #   fileinfo, intl                  — HttpFoundation MIME detection / Symfony i18n helpers
 #   phar, tokenizer                 — used by Symfony console tooling
-#   pecl-mongodb                    — the MongoDB driver. app/composer.json's config.platform.ext-mongodb
-#                                     is its version: move it with Alpine's. mongodb/mongodb needs a driver
-#                                     of at least its own minor version.
+#   pecl-mongodb                    — check that the extension installed in this image satisfies the
+#                                     selected mongodb/mongodb release's ext-mongodb requirement.
+#                                     Keep app/composer.json's config.platform.ext-mongodb in sync with
+#                                     the version installed by Alpine.
 # OPcache ships with the main php85 package (no separate extension to install).
 RUN apk add --no-cache \
     "php${PHP_VERSION}>=${PHP_PACKAGE_VERSION}" \
