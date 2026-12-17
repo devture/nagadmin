@@ -10,7 +10,7 @@
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-mongodb": "^2.5",
-        "mongodb/mongodb": "2.5.*",
+        "mongodb/mongodb": "2.6.*",
         "symfony/console": "8.2.*",
         "symfony/dotenv": "8.2.*",
         "symfony/finder": "8.2.*",
